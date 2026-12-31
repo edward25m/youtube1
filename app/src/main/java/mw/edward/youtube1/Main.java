@@ -27,7 +27,7 @@ public class Main extends Activity {
     LinearLayout[] rows = new LinearLayout[Catalog.NAMES.length];
     @SuppressWarnings("unchecked") List<Catalog.Video>[] data = new List[Catalog.NAMES.length];
     GeckoView gv; GeckoSession session; Bridge bridge; View pointer; Button bPlay, bRate, bSize;
-    boolean inPlayer, ready, pointing, demo, dead; int row, index, fails, rate, size; long lastRefresh;
+    boolean debug, inPlayer, ready, pointing, demo, dead; int row, index, fails, rate, size; long lastRefresh;
     final Handler h = new Handler();
     final ExecutorService feeds = Executors.newFixedThreadPool(3), images = Executors.newFixedThreadPool(3), rowsPool = Executors.newSingleThreadExecutor();
     final Runnable hide = new Runnable() { public void run() { showBar(false); } };
@@ -46,7 +46,7 @@ public class Main extends Activity {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         Point p = new Point(); getWindowManager().getDefaultDisplay().getRealSize(p); u = Math.max(p.x, p.y) / 1920f;
-        demo = getIntent().getBooleanExtra("demo", false);
+        debug = getIntent().getBooleanExtra("debug", false); demo = getIntent().getBooleanExtra("demo", false);
         root = new FrameLayout(this); root.setBackgroundColor(Color.BLACK); setContentView(root);
         buildPlayer(); buildHome();
         for (int i = 0; i < rows.length; i++) { data[i] = Catalog.load(this, i); fill(i); }
@@ -167,7 +167,7 @@ public class Main extends Activity {
                 Bundle x = new Bundle();
                 x.putString("env0", "MOZ_DEFAULT_PREFS=pref(\"media.mediasource.webm.enabled\", false);\npref(\"browser.cache.disk.enable\", false);\n");
                 runtime = GeckoRuntime.create(getApplicationContext(), new GeckoRuntimeSettings.Builder().configFilePath("").extras(x)
-                    .displayDensityOverride(1f).displayDpiOverride(160).autoplayDefault(GeckoRuntimeSettings.AUTOPLAY_DEFAULT_ALLOWED).consoleOutput(false).build());
+                    .displayDensityOverride(1f).displayDpiOverride(160).autoplayDefault(GeckoRuntimeSettings.AUTOPLAY_DEFAULT_ALLOWED).consoleOutput(debug).build());
             }
             gv = new GeckoView(this); gv.setFocusable(false); gv.setFocusableInTouchMode(false); gv.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS); gv.coverUntilFirstPaint(Color.BLACK);
             screen.addView(gv, 0, new FrameLayout.LayoutParams(-1, -1));
@@ -199,7 +199,7 @@ public class Main extends Activity {
     void play(int r, int i) {
         row = r; index = i; Catalog.Video v = data[r].get(i); inPlayer = true;
         home.setVisibility(View.GONE); showBar(false); point(false);
-        now.setText(v.title); msg.setVisibility(View.VISIBLE); msg.setText("Loading\n" + v.title);
+        now.setText(v.title); msg.setVisibility(debug ? View.GONE : View.VISIBLE); msg.setText("Loading\n" + v.title);
         h.removeCallbacks(slow); h.postDelayed(slow, 45000);
         if (ready) bridge.send("load " + v.id);
         Log.i("YT1", "play " + v.id + " " + v.channel);
