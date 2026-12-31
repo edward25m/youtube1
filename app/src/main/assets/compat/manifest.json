@@ -1,0 +1,2 @@
+{"manifest_version":2,"name":"YouTube1 compatibility","version":"1.0","applications":{"gecko":{"id":"compat@youtube1.edward.mw"}},
+"content_scripts":[{"matches":["https://www.youtube.com/embed/*"],"js":["compat.js"],"run_at":"document_start","all_frames":true}]}

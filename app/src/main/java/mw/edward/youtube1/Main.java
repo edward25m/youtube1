@@ -21,7 +21,7 @@ public class Main extends Activity {
     static final String[] SIZE_NAMES = {"Low data", "Normal", "HD"};
     static final int[] SIZES = {640, 854, 1280};
     static final float[] RATES = {1f, 1.25f, 1.5f, 2f, 0.75f};
-    static GeckoRuntime runtime;
+    static GeckoRuntime runtime; static boolean compat;
 
     float u; FrameLayout root; LinearLayout player, bar; FrameLayout screen; TextView msg, now, clock, status; ScrollView home;
     LinearLayout[] rows = new LinearLayout[Catalog.NAMES.length];
@@ -185,13 +185,23 @@ public class Main extends Activity {
             if (runtime == null) {
                 // H264 is the only format this TV's video chip decodes, so keep the engine off WebM.
                 Bundle x = new Bundle();
-                x.putString("env0", "MOZ_DEFAULT_PREFS=pref(\"media.mediasource.webm.enabled\", false);\npref(\"browser.cache.disk.enable\", false);\n");
+                x.putString("env0", "MOZ_DEFAULT_PREFS=pref(\"media.mediasource.webm.enabled\", false);\npref(\"browser.cache.disk.enable\", false);\npref(\"extensions.allowPrivateBrowsingByDefault\", true);\n");
                 runtime = GeckoRuntime.create(getApplicationContext(), new GeckoRuntimeSettings.Builder().configFilePath("").extras(x)
                     .displayDensityOverride(1f).displayDpiOverride(160).autoplayDefault(GeckoRuntimeSettings.AUTOPLAY_DEFAULT_ALLOWED).consoleOutput(debug).build());
             }
             gv = new GeckoView(this); gv.setFocusable(false); gv.setFocusableInTouchMode(false); gv.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS); gv.coverUntilFirstPaint(Color.BLACK);
             screen.addView(gv, 0, new FrameLayout.LayoutParams(-1, -1));
-            openSession();
+            // The small compatibility script has to be in place before YouTube's player loads.
+            final Runnable go = new Runnable() { boolean done; public void run() { if (!done && !dead) { done = true; openSession(); } } };
+            if (compat) go.run(); else {
+                compat = true;
+                runtime.registerWebExtension(new WebExtension("resource://android/assets/compat/")).then(new GeckoResult.OnValueListener<Void, Void>() {
+                    public GeckoResult<Void> onValue(Void v) { Log.i("YT1", "compat ready"); h.post(go); return null; }
+                }, new GeckoResult.OnExceptionListener<Void>() {
+                    public GeckoResult<Void> onException(Throwable e) { Log.i("YT1", "compat failed " + e); h.post(go); return null; }
+                });
+                h.postDelayed(go, 15000);
+            }
         } catch (Throwable e) { Log.i("YT1", "engine failed", e); status.setVisibility(View.VISIBLE); status.setText("The video player could not start on this TV."); }
     }
 
