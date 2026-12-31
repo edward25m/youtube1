@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+def gecko = '68.0.20190711090008'
+android {
+    namespace 'mw.edward.youtube1'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'mw.edward.youtube1'
+        minSdk 19
+        targetSdk 19
+        versionCode 1
+        versionName '1.0'
+    }
+    flavorDimensions = ['abi']
+    productFlavors {
+        tv { dimension 'abi'; ndk { abiFilters 'armeabi-v7a' } }
+        emu { dimension 'abi'; ndk { abiFilters 'x86' } }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    androidResources { noCompress 'ja' }
+    packaging { jniLibs { useLegacyPackaging true; keepDebugSymbols += '**/*.so' } }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+dependencies {
+    tvImplementation "org.mozilla.geckoview:geckoview-armeabi-v7a:$gecko"
+    emuImplementation "org.mozilla.geckoview:geckoview-x86:$gecko"
+}

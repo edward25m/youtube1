@@ -1,0 +1,10 @@
+#!/bin/bash
+# Runs the app on an Android 4.4 emulator and records what happens.
+adb wait-for-device; adb install -r app/build/outputs/apk/emu/debug/app-emu-debug.apk
+adb logcat -c; adb shell am start -n mw.edward.youtube1/.Main
+sleep 50; adb shell screencap -p /sdcard/a.png; adb pull /sdcard/a.png out/home.png
+adb shell input keyevent 20; sleep 1; adb shell input keyevent 23
+for n in 1 2 3; do sleep 30; adb shell screencap -p /sdcard/a.png; adb pull /sdcard/a.png out/play$n.png; done
+adb shell input keyevent 23; sleep 3; adb shell screencap -p /sdcard/a.png; adb pull /sdcard/a.png out/bar.png
+adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 3; adb shell screencap -p /sdcard/a.png; adb pull /sdcard/a.png out/back.png
+adb logcat -d > out/full.txt; grep -E "YT1|AndroidRuntime|Gecko|FATAL|DEBUG" out/full.txt | tail -300 > out/log.txt; tail -c 3000000 out/full.txt | gzip > out/full.gz; rm out/full.txt

@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#w{position:absolute;left:0;top:0;transform-origin:0 0}iframe{border:0;display:block}</style>
+<div id="w"><div id="p"></div></div>
+<script>
+var P,ready=false,W=640,want=null;
+function ev(s){var x=new XMLHttpRequest();x.open('GET','/ev?'+encodeURIComponent(s));x.send()}
+window.onerror=function(m,u,l){ev('jserror '+m+' '+l)};
+// The player picks its video quality from its own size, so a smaller player means less data.
+function fit(){var h=Math.round(W*9/16),k=Math.min(innerWidth/W,innerHeight/h),w=document.getElementById('w');
+ w.style.width=W+'px';w.style.height=h+'px';w.style.left=Math.round((innerWidth-W*k)/2)+'px';w.style.top=Math.round((innerHeight-h*k)/2)+'px';
+ w.style.transform='scale('+k+')';if(ready)P.setSize(W,h)}
+window.onresize=fit;fit();
+function onYouTubeIframeAPIReady(){P=new YT.Player('p',{width:W,height:Math.round(W*9/16),
+ playerVars:{autoplay:1,controls:1,disablekb:1,fs:0,playsinline:1,rel:0,origin:location.origin},
+ events:{onReady:function(){ready=true;fit();ev('ready');if(want){P.loadVideoById(want);want=null}},
+ onStateChange:function(e){ev('state '+e.data)},onError:function(e){ev('error '+e.data)}}})}
+function run(c){var a=c.split(' ');
+ if(a[0]=='load'){if(ready)P.loadVideoById(a[1]);else want=a[1];return}
+ if(a[0]=='size'){W=+a[1];fit();return}
+ if(!ready)return;
+ if(a[0]=='toggle'){P.getPlayerState()==1?P.pauseVideo():P.playVideo()}
+ else if(a[0]=='pause')P.pauseVideo();
+ else if(a[0]=='stop'){want=null;P.stopVideo()}
+ else if(a[0]=='seek')P.seekTo(Math.max(0,P.getCurrentTime()+ +a[1]),true);
+ else if(a[0]=='rate')P.setPlaybackRate(+a[1])}
+function poll(){var x=new XMLHttpRequest();x.open('GET','/cmd');x.onload=function(){if(x.status==200&&x.responseText){try{run(x.responseText)}catch(e){ev('jserror '+e)}}poll()};x.onerror=function(){setTimeout(poll,1000)};x.send()}
+poll();
+setInterval(function(){if(ready&&P.getPlayerState&&P.getPlayerState()>0)ev('pos '+Math.round(P.getCurrentTime()*10)/10+' '+Math.round(P.getDuration())+' '+P.getPlaybackQuality()+' loaded '+Math.round(P.getVideoLoadedFraction()*100)+'%')},5000);
+function api(){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){ev('noapi');setTimeout(api,5000)};document.body.appendChild(s)}
+api();ev('page '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio);
+</script>

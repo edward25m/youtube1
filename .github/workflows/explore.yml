@@ -11,26 +11,32 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
-      - name: engine
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.9'}
+      - name: build
+        id: build
         continue-on-error: true
         run: |
-          mkdir -p out
-          B=https://maven.mozilla.org/maven2/org/mozilla/geckoview
-          for a in geckoview-armeabi-v7a geckoview-x86; do curl -sL $B/$a/maven-metadata.xml | grep -o '<version>6[0-9][^<]*' | sed 's/<version>//' > out/$a.txt || true; done
-          V=$(grep '^68' out/geckoview-armeabi-v7a.txt | tail -1); echo "V=$V" > out/ver.txt
-          curl -sL -o gv.aar $B/geckoview-armeabi-v7a/$V/geckoview-armeabi-v7a-$V.aar
-          curl -sL $B/geckoview-armeabi-v7a/$V/geckoview-armeabi-v7a-$V.pom > out/pom.xml
-          ls -l gv.aar >> out/ver.txt; mkdir aar; cd aar; unzip -q ../gv.aar; cp AndroidManifest.xml ../out/manifest.xml
-          for c in 'GeckoRuntime' 'GeckoRuntimeSettings' 'GeckoRuntimeSettings$Builder' 'GeckoSession' 'GeckoSessionSettings' 'GeckoSessionSettings$Builder' 'GeckoView' 'GeckoSession$ContentDelegate' 'GeckoSession$ProgressDelegate'; do javap -cp classes.jar "org.mozilla.geckoview.$c"; done > ../out/api.txt 2>&1
-      - name: player
+          mkdir -p out; set -o pipefail
+          gradle assembleTvRelease assembleEmuDebug --no-daemon 2>&1 | tee build.log | tail -40; r=$?
+          tail -60 build.log > out/build.txt
+          cp app/build/outputs/apk/tv/release/*.apk out/YouTube1-unsigned.apk; exit $r
+      - name: Android 4.4 test
+        if: steps.build.outcome == 'success'
         continue-on-error: true
-        run: |
-          curl -sL https://archive.mozilla.org/pub/firefox/releases/68.12.0esr/linux-x86_64/en-US/firefox-68.12.0esr.tar.bz2 | tar xj
-          curl -sL https://github.com/mozilla/geckodriver/releases/download/v0.29.1/geckodriver-v0.29.1-linux64.tar.gz | tar xz
-          pip install -q --break-system-packages 'selenium==3.141.0' 'urllib3<2'
-          sudo apt-get update -qq; sudo apt-get install -y -qq xvfb libgtk-3-0t64 libdbus-glib-1-2 libxt6t64
-          (cd tools && python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 1
-          xvfb-run -s "-screen 0 1280x800x24" timeout 200 python3 tools/player.py > out/player.txt 2>&1
+        timeout-minutes: 14
+        run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 14
+        with:
+          api-level: 19
+          arch: x86
+          profile: tv_1080p
+          ram-size: 1536M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash tools/emu.sh
       - name: save results
         if: always()
         run: |
