@@ -26,7 +26,7 @@ public class Main extends Activity {
     float u; FrameLayout root; LinearLayout player, bar; FrameLayout screen; TextView msg, now, clock, status; ScrollView home;
     LinearLayout[] rows = new LinearLayout[Catalog.NAMES.length];
     @SuppressWarnings("unchecked") List<Catalog.Video>[] data = new List[Catalog.NAMES.length];
-    GeckoView gv; GeckoSession session; Bridge bridge; View pointer; Button bPlay, bRate, bSize;
+    GeckoView gv; GeckoSession session; Bridge bridge; View pointer; Button bPlay, bRate, bSize, bUpdate; org.json.JSONObject update; boolean updating;
     boolean debug, inPlayer, ready, pointing, demo, dead; int row, index, fails, rate, size; long lastRefresh;
     final Handler h = new Handler();
     final ExecutorService feeds = Executors.newFixedThreadPool(3), images = Executors.newFixedThreadPool(3), rowsPool = Executors.newSingleThreadExecutor();
@@ -64,6 +64,9 @@ public class Main extends Activity {
         TextView n = text("YouTube", 52, Color.WHITE); n.setTypeface(Typeface.DEFAULT_BOLD); top.addView(n);
         TextView one = text(" 1 ", 52, Color.WHITE); one.setTypeface(Typeface.DEFAULT_BOLD); one.setBackgroundColor(RED); top.addView(one);
         TextView un = text("Unofficial app, not made by YouTube", 24, 0xFFB0B0B0); un.setPadding(px(24), 0, 0, 0); top.addView(un, new LinearLayout.LayoutParams(0, -2, 1));
+        bUpdate = new Button(this); bUpdate.setTextColor(Color.WHITE); bUpdate.setTextSize(TypedValue.COMPLEX_UNIT_PX, 28 * u); bUpdate.setBackgroundDrawable(focus(0xFF303030, 3)); bUpdate.setPadding(px(24), px(10), px(24), px(10)); bUpdate.setVisibility(View.GONE);
+        bUpdate.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { update(); } });
+        LinearLayout.LayoutParams ul = new LinearLayout.LayoutParams(-2, -2); ul.rightMargin = px(30); top.addView(bUpdate, ul);
         clock = text("", 40, Color.WHITE); top.addView(clock); col.addView(top);
         status = text("Loading videos...", 28, 0xFFB0B0B0); status.setPadding(px(70), px(4), 0, 0); col.addView(status);
         for (int i = 0; i < rows.length; i++) {
@@ -107,7 +110,7 @@ public class Main extends Activity {
     }
 
     void refresh() {
-        lastRefresh = SystemClock.elapsedRealtime();
+        lastRefresh = SystemClock.elapsedRealtime(); checkUpdate();
         for (int i = 0; i < rows.length; i++) { final int r = i;
             rowsPool.execute(new Runnable() { public void run() {
                 final List<Catalog.Video> l = Catalog.row(r, feeds);
@@ -120,6 +123,23 @@ public class Main extends Activity {
                 } });
             } });
         }
+    }
+
+    void checkUpdate() {
+        images.execute(new Runnable() { public void run() {
+            final org.json.JSONObject j = Updater.check(Main.this); if (j == null) return;
+            h.post(new Runnable() { public void run() { if (dead || updating) return; update = j; bUpdate.setText("Update to version " + j.optString("name")); bUpdate.setVisibility(View.VISIBLE); } });
+        } });
+    }
+    void update() {
+        if (updating || update == null) return;
+        updating = true; bUpdate.setText("Downloading 0%");
+        new Thread() { public void run() {
+            String t = "Update to version " + update.optString("name");
+            try { Updater.install(Main.this, update, new Updater.Progress() { public void at(final int q) { h.post(new Runnable() { public void run() { bUpdate.setText("Downloading " + q + "%"); } }); } }); }
+            catch (Throwable e) { Log.i("YT1", "update failed " + e); t = "Update failed. Press to try again"; }
+            final String x = t; h.post(new Runnable() { public void run() { updating = false; bUpdate.setText(x); } });
+        } }.start();
     }
 
     void tick() {

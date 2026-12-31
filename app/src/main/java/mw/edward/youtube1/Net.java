@@ -2,6 +2,8 @@ package mw.edward.youtube1;
 
 import java.io.*;
 import java.net.*;
+import java.security.KeyStore;
+import java.security.cert.*;
 import javax.net.ssl.*;
 
 /** Downloads over TLS 1.2, which Android 4.4 supports but leaves switched off. */
@@ -17,6 +19,16 @@ class Net {
             while ((n = i.read(b)) > 0) o.write(b, 0, n);
             i.close(); return o.toByteArray();
         } finally { c.disconnect(); }
+    }
+
+    /** For GitHub, whose certificates come from an authority that Android 4.4 is too old to know. */
+    static HttpURLConnection github(android.content.Context x, String u) throws Exception {
+        InputStream i = x.getAssets().open("isrg_x1.pem"); Certificate root = CertificateFactory.getInstance("X.509").generateCertificate(i); i.close();
+        KeyStore k = KeyStore.getInstance(KeyStore.getDefaultType()); k.load(null, null); k.setCertificateEntry("isrg", root);
+        TrustManagerFactory t = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()); t.init(k);
+        SSLContext s = SSLContext.getInstance("TLSv1.2"); s.init(null, t.getTrustManagers(), null);
+        HttpsURLConnection c = (HttpsURLConnection) new URL(u).openConnection(); c.setSSLSocketFactory(new F(s.getSocketFactory()));
+        c.setConnectTimeout(20000); c.setReadTimeout(30000); c.setUseCaches(false); return c;
     }
 
     static final SSLSocketFactory TLS = make();
