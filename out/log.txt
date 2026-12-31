@@ -1,0 +1,166 @@
+12-31 15:10:55.714 D/AndroidRuntime( 2225): 
+12-31 15:10:55.714 D/AndroidRuntime( 2225): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-31 15:10:55.714 D/AndroidRuntime( 2225): CheckJNI is ON
+12-31 15:10:55.794 D/AndroidRuntime( 2225): Calling main entry com.android.commands.am.Am
+12-31 15:10:55.834 D/AndroidRuntime( 2225): Shutting down VM
+12-31 15:10:55.894 I/YT1     ( 2236): start 1920x1080
+12-31 15:10:56.384 I/YT1     ( 2236): row Music 16
+12-31 15:10:56.464 I/YT1     ( 2236): row Football and sports 16
+12-31 15:10:56.804 I/YT1     ( 2236): row News 16
+12-31 15:10:56.894 I/YT1     ( 2236): row Movies 16
+12-31 15:10:57.254 I/YT1     ( 2236): row Kids 16
+12-31 15:10:57.404 I/dalvikvm( 2236): Could not find method android.os.LocaleList.getDefault, referenced from method org.mozilla.geckoview.GeckoRuntimeSettings.getDefaultLocales
+12-31 15:10:57.404 I/dalvikvm( 2236): Could not find method java.util.Locale.toLanguageTag, referenced from method org.mozilla.geckoview.GeckoRuntimeSettings.getDefaultLocales
+12-31 15:10:57.404 I/dalvikvm( 2236): Could not find method android.content.Context.startForegroundService, referenced from method org.mozilla.geckoview.GeckoRuntime$1.handleMessage
+12-31 15:10:57.404 I/dalvikvm( 2236): Could not find method android.os.LocaleList.getDefault, referenced from method org.mozilla.gecko.GeckoAppShell.getDefaultLocales
+12-31 15:10:57.404 I/dalvikvm( 2236): Could not find method java.util.Locale.toLanguageTag, referenced from method org.mozilla.gecko.GeckoAppShell.getDefaultLocales
+12-31 15:10:57.414 I/dalvikvm( 2236): Could not find method android.location.Location.hasVerticalAccuracy, referenced from method org.mozilla.gecko.GeckoAppShell$DefaultListeners.onLocationChanged
+12-31 15:10:57.414 D/GeckoThread( 2236): State changed to LAUNCHED
+12-31 15:10:57.414 I/GeckoThread( 2236): preparing to run Gecko
+12-31 15:10:57.414 D/GeckoThread( 2236): env var: MOZ_DEFAULT_PREFS=pref("media.mediasource.webm.enabled", false);
+12-31 15:10:57.414 D/GeckoThread( 2236): pref("browser.cache.disk.enable", false);
+12-31 15:10:57.414 D/GeckoThread( 2236): pref("extensions.allowPrivateBrowsingByDefault", true);
+12-31 15:10:57.414 D/GeckoThread( 2236): State changed to MOZGLUE_READY
+12-31 15:10:57.414 D/GeckoRuntime( 2236): Lifecycle: onCreate
+12-31 15:10:57.414 D/GeckoRuntime( 2236): Lifecycle: onStart
+12-31 15:10:57.414 D/GeckoRuntime( 2236): Lifecycle: onResume
+12-31 15:10:57.424 D/GeckoNetworkManager( 2236): Incoming event start for state OffNoListeners -> OnNoListeners
+12-31 15:10:57.424 D/GeckoNetworkManager( 2236): New network state: UP, CELLULAR, CELL_4G
+12-31 15:10:57.424 I/dalvikvm( 2236): Could not find method android.widget.FrameLayout.autofill, referenced from method org.mozilla.geckoview.GeckoView.autofill
+12-31 15:10:57.424 I/dalvikvm( 2236): Could not find method android.widget.FrameLayout.onProvideAutofillVirtualStructure, referenced from method org.mozilla.geckoview.GeckoView.onProvideAutofillVirtualStructure
+12-31 15:10:57.424 E/GeckoLibLoad( 2236): Load sqlite start
+12-31 15:10:57.424 W/GeckoView( 2236): No GeckoSession attached to this GeckoView instance. Call setSession to attach a GeckoSession to this instance.
+12-31 15:10:57.424 W/GeckoLinker( 2236): /data/app-lib/mw.edward.youtube1-1/libnss3.so: unhandled flags #8 not handled
+12-31 15:10:57.424 E/GeckoLibLoad( 2236): Load sqlite done
+12-31 15:10:57.424 E/GeckoLibLoad( 2236): Load nss start
+12-31 15:10:57.424 E/GeckoLibLoad( 2236): Load nss done
+12-31 15:10:57.424 W/GeckoLinker( 2236): /data/app-lib/mw.edward.youtube1-1/libxul.so: unhandled flags #8 not handled
+12-31 15:10:57.424 W/GeckoLinker( 2236): /data/app-lib/mw.edward.youtube1-1/liblgpllibs.so: unhandled flags #8 not handled
+12-31 15:10:57.434 E/GeckoLibLoad( 2236): Loaded libs in 5.037798ms total, 0ms(10ms) user, 0ms(0ms) system, 0(0) faults
+12-31 15:10:57.434 D/GeckoThread( 2236): State changed to LIBS_READY
+12-31 15:10:57.434 W/GeckoThread( 2236): zerdatime 17983 - runGecko
+12-31 15:10:57.434 D/GeckoProfile( 2236): Created new profile dir.
+12-31 15:10:57.434 I/GeckoProfile( 2236): Enqueuing profile init.
+12-31 15:10:57.444 D/GeckoProfile( 2236): Found profile dir.
+12-31 15:10:57.444 D/GeckoProfile( 2236): Attempting to write new client ID properties
+12-31 15:10:57.484 I/Gecko:DumpUtils( 2236): Fifo watcher disabled via pref.
+12-31 15:10:57.524 D/GeckoNetworkManager( 2236): Incoming event receivedUpdate for state OnNoListeners -> OnNoListeners
+12-31 15:10:57.524 D/GeckoNetworkManager( 2236): New network state: UP, CELLULAR, CELL_4G
+12-31 15:10:57.554 D/GeckoSysInfo( 2236): System memory: 1515MB.
+12-31 15:10:57.554 D/GeckoThread( 2236): State changed to JNI_READY
+12-31 15:10:57.634 I/Gecko   ( 2236): 1798729857638	addons.xpi	WARN	List of valid built-in add-ons could not be parsed.: [Exception... "Component returned failure code: 0x80520012 (NS_ERROR_FILE_NOT_FOUND) [nsIXPCComponents_Utils.readUTF8URI]"  nsresult: "0x80520012 (NS_ERROR_FILE_NOT_FOUND)"  location: "JS frame :: resource://gre/modules/addons/XPIProvider.jsm :: startup :: line 221"  data: no] Stack trace: startup()@resource://gre/modules/addons/XPIProvider.jsm:221
+12-31 15:10:57.634 I/Gecko   ( 2236): callProvider()@resource://gre/modules/AddonManager.jsm:19
+12-31 15:10:57.634 I/Gecko   ( 2236): _startProvider()@resource://gre/modules/AddonManager.jsm:40
+12-31 15:10:57.634 I/Gecko   ( 2236): startup()@resource://gre/modules/AddonManager.jsm:58
+12-31 15:10:57.634 I/Gecko   ( 2236): startup()@resource://gre/modules/AddonManager.jsm:292
+12-31 15:10:57.634 I/Gecko   ( 2236): observe()@resource://gre/modules/addonManager.js:2
+12-31 15:10:57.644 I/Gecko   ( 2236): 1798729857648	addons.xpi	WARN	No list of valid system add-ons found.
+12-31 15:10:57.654 D/GeckoThread( 2236): State changed to PROFILE_READY
+12-31 15:10:57.684 W/GeckoEventDispatcher( 2236): No listener for AndroidCastDevice:SyncDevice
+12-31 15:10:57.684 I/Gecko   ( 2236): -*- nsDNSServiceDiscovery.js : nsDNSServiceDiscovery
+12-31 15:10:57.704 I/Gecko   ( 2236): Attempting load of libEGL.so
+12-31 15:10:57.704 I/Gecko   ( 2236): Can't find symbol 'eglDupNativeFenceFDANDROID'.
+12-31 15:10:57.724 D/GeckoNetworkManager( 2236): Incoming event enableNotifications for state OnNoListeners -> OnWithListeners
+12-31 15:10:57.724 D/GeckoNetworkManager( 2236): New network state: UP, CELLULAR, CELL_4G
+12-31 15:10:57.724 W/GeckoLinker( 2236): /data/app-lib/mw.edward.youtube1-1/libsoftokn3.so: unhandled flags #8 not handled
+12-31 15:10:57.724 D/GeckoNetworkManager( 2236): Incoming event receivedUpdate for state OnWithListeners -> OnWithListeners
+12-31 15:10:57.724 D/GeckoNetworkManager( 2236): New network state: UP, CELLULAR, CELL_4G
+12-31 15:10:57.724 W/GeckoLinker( 2236): /data/app-lib/mw.edward.youtube1-1/libfreebl3.so: unhandled flags #8 not handled
+12-31 15:10:57.744 W/GeckoLinker( 2236): /data/app-lib/mw.edward.youtube1-1/libnssckbi.so: unhandled flags #8 not handled
+12-31 15:10:57.874 I/Gecko   ( 2236): 1798729857881	addons.xpi-utils	WARN	Synchronous load of XPI database due to getAddonsByType([theme]) Stack: getAddonsByType@resource://gre/modules/addons/XPIDatabase.jsm:231:110
+12-31 15:10:57.874 I/Gecko   ( 2236): installBuiltinAddon@resource://gre/modules/addons/XPIInstall.jsm:394:167
+12-31 15:10:57.874 I/Gecko   ( 2236): 
+12-31 15:11:11.952 I/dalvikvm( 2236): Could not find method android.view.inputmethod.BaseInputConnection.closeConnection, referenced from method org.mozilla.geckoview.GeckoInputConnection.closeConnection
+12-31 15:11:11.952 E/dalvikvm( 2236): Could not find class 'android.view.inputmethod.CursorAnchorInfo$Builder', referenced from method org.mozilla.geckoview.GeckoInputConnection.updateCompositionRectsOnUi
+12-31 15:11:11.952 W/dalvikvm( 2236): VFY: unable to resolve new-instance 1786 (Landroid/view/inputmethod/CursorAnchorInfo$Builder;) in Lorg/mozilla/geckoview/GeckoInputConnection;
+12-31 15:11:11.952 I/dalvikvm( 2236): Could not find method android.view.inputmethod.CursorAnchorInfo$Builder.reset, referenced from method org.mozilla.geckoview.GeckoInputConnection.updateCompositionRectsOnUi
+12-31 15:11:11.952 D/dalvikvm( 2236): DexOpt: unable to opt direct call 0x2c68 at 0x06 in Lorg/mozilla/geckoview/GeckoInputConnection;.updateCompositionRectsOnUi
+12-31 15:11:11.952 I/YT1     ( 2236): engine open
+12-31 15:11:11.992 D/GeckoThread( 2236): State changed to RUNNING
+12-31 15:11:11.992 I/GeckoSession( 2236): zerdatime 33025 - chrome startup finished
+12-31 15:11:12.022 I/ActivityManager( 1550): Start proc mw.edward.youtube1:tab for service mw.edward.youtube1/org.mozilla.gecko.process.GeckoServiceChildProcess$tab: pid=2313 uid=10052 gids={50052, 3003}
+12-31 15:11:12.032 I/dalvikvm( 2313): Could not find method android.os.LocaleList.getDefault, referenced from method org.mozilla.gecko.GeckoAppShell.getDefaultLocales
+12-31 15:11:12.032 I/dalvikvm( 2313): Could not find method java.util.Locale.toLanguageTag, referenced from method org.mozilla.gecko.GeckoAppShell.getDefaultLocales
+12-31 15:11:12.032 I/dalvikvm( 2313): Could not find method android.location.Location.hasVerticalAccuracy, referenced from method org.mozilla.gecko.GeckoAppShell$DefaultListeners.onLocationChanged
+12-31 15:11:12.032 D/GeckoThread( 2313): State changed to LAUNCHED
+12-31 15:11:12.032 I/GeckoThread( 2313): preparing to run Gecko
+12-31 15:11:12.032 D/GeckoThread( 2313): env var: MOZ_DEFAULT_PREFS=pref("media.mediasource.webm.enabled", false);
+12-31 15:11:12.032 D/GeckoThread( 2313): pref("browser.cache.disk.enable", false);
+12-31 15:11:12.032 D/GeckoThread( 2313): pref("extensions.allowPrivateBrowsingByDefault", true);
+12-31 15:11:12.032 D/GeckoThread( 2313): State changed to MOZGLUE_READY
+12-31 15:11:12.042 D/GeckoScreenOrientation( 2236): updating to new orientation LANDSCAPE_PRIMARY
+12-31 15:11:12.042 E/GeckoLibLoad( 2313): Load sqlite start
+12-31 15:11:12.042 W/GeckoLinker( 2313): /data/app-lib/mw.edward.youtube1-1/libnss3.so: unhandled flags #8 not handled
+12-31 15:11:12.042 E/GeckoLibLoad( 2313): Load sqlite done
+12-31 15:11:12.042 E/GeckoLibLoad( 2313): Load nss start
+12-31 15:11:12.042 E/GeckoLibLoad( 2313): Load nss done
+12-31 15:11:12.042 W/GeckoLinker( 2313): /data/app-lib/mw.edward.youtube1-1/libxul.so: unhandled flags #8 not handled
+12-31 15:11:12.042 W/GeckoLinker( 2313): /data/app-lib/mw.edward.youtube1-1/liblgpllibs.so: unhandled flags #8 not handled
+12-31 15:11:12.042 E/GeckoLibLoad( 2313): Loaded libs in 2.564852ms total, 0ms(0ms) user, 0ms(0ms) system, 0(0) faults
+12-31 15:11:12.042 D/GeckoThread( 2313): State changed to LIBS_READY
+12-31 15:11:12.042 W/GeckoThread( 2313): zerdatime 33079 - runGecko
+12-31 15:11:12.072 W/dalvikvm( 2236): dvmFindClassByName rejecting 'org/mozilla/gecko/gfx/GeckoSurfaceTexture'
+12-31 15:11:12.082 D/GeckoThread( 2313): State changed to RUNNING
+12-31 15:11:12.152 I/YT1     ( 2236): compat ready
+12-31 15:11:12.212 D/GeckoScreenOrientation( 2236): unlocking
+12-31 15:11:12.222 D/GeckoNetworkManager( 2313): Incoming event enableNotifications for state OffNoListeners -> OffWithListeners
+12-31 15:11:12.222 D/GeckoNetworkManager( 2313): New network state: UP, CELLULAR, CELL_4G
+12-31 15:11:12.282 I/YT1     ( 2236): page 1920x1080 dpr 1
+12-31 15:11:12.282 W/GeckoLinker( 2313): /data/app-lib/mw.edward.youtube1-1/libsoftokn3.so: unhandled flags #8 not handled
+12-31 15:11:12.282 W/GeckoLinker( 2313): /data/app-lib/mw.edward.youtube1-1/libfreebl3.so: unhandled flags #8 not handled
+12-31 15:11:12.312 I/YT1     ( 2236): got check
+12-31 15:11:12.342 I/YT1     ( 2236): got size 640
+12-31 15:11:12.412 I/YT1     ( 2236): api
+12-31 15:11:12.512 I/YT1     ( 2236): newest {"parts":11,"code":3,"name":"test","size":41995991,"sha256":"02eaa7cea4a051ac97aa9d3202e9c4ddc83dad702271089d4d2adac2e3f22833"} 
+12-31 15:11:12.512 I/YT1     ( 2236): update check: have 2, newest 3
+12-31 15:11:12.562 I/YT1     ( 2236): got fetch 11 3
+12-31 15:11:13.202 W/GeckoEventDispatcher( 2236): No listener for GeckoView:StateUpdated
+12-31 15:11:13.322 I/YT1     ( 2236): dl 9
+12-31 15:11:13.872 I/YT1     ( 2236): dl 18
+12-31 15:11:14.472 I/YT1     ( 2236): dl 27
+12-31 15:11:15.252 I/YT1     ( 2236): dl 36
+12-31 15:11:15.792 I/YT1     ( 2236): dl 45
+12-31 15:11:16.352 I/YT1     ( 2236): dl 55
+12-31 15:11:17.022 I/YT1     ( 2236): dl 64
+12-31 15:11:17.632 I/YT1     ( 2236): dl 73
+12-31 15:11:18.322 I/YT1     ( 2236): dl 82
+12-31 15:11:18.972 I/YT1     ( 2236): dl 91
+12-31 15:11:19.602 I/YT1     ( 2236): dl 100
+12-31 15:11:19.612 I/YT1     ( 2236): dldone
+12-31 15:11:19.822 I/YT1     ( 2236): update downloaded
+12-31 15:11:20.532 D/GeckoRuntime( 2236): Lifecycle: onPause
+12-31 15:11:20.532 D/GeckoNetworkManager( 2236): Incoming event stop for state OnWithListeners -> OffWithListeners
+12-31 15:11:21.402 D/AndroidRuntime( 2411): 
+12-31 15:11:21.402 D/AndroidRuntime( 2411): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-31 15:11:21.402 D/AndroidRuntime( 2411): CheckJNI is ON
+12-31 15:11:21.492 D/AndroidRuntime( 2411): Calling main entry com.android.commands.input.Input
+12-31 15:11:21.562 D/AndroidRuntime( 2411): Shutting down VM
+12-31 15:11:22.792 D/AndroidRuntime( 2422): 
+12-31 15:11:22.792 D/AndroidRuntime( 2422): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-31 15:11:22.792 D/AndroidRuntime( 2422): CheckJNI is ON
+12-31 15:11:22.832 D/AndroidRuntime( 2422): Calling main entry com.android.commands.input.Input
+12-31 15:11:22.842 D/AndroidRuntime( 2422): Shutting down VM
+12-31 15:11:52.262 I/YT1     ( 2236): frame none YT object
+12-31 15:12:07.962 D/AndroidRuntime( 2453): 
+12-31 15:12:07.962 D/AndroidRuntime( 2453): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-31 15:12:07.962 D/AndroidRuntime( 2453): CheckJNI is ON
+12-31 15:12:08.002 D/AndroidRuntime( 2453): Calling main entry com.android.commands.input.Input
+12-31 15:12:08.002 D/AndroidRuntime( 2453): Shutting down VM
+12-31 15:12:11.652 D/AndroidRuntime( 2472): 
+12-31 15:12:11.652 D/AndroidRuntime( 2472): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-31 15:12:11.652 D/AndroidRuntime( 2472): CheckJNI is ON
+12-31 15:12:11.702 D/AndroidRuntime( 2472): Calling main entry com.android.commands.input.Input
+12-31 15:12:11.722 D/AndroidRuntime( 2472): Shutting down VM
+12-31 15:12:11.722 D/GeckoRuntime( 2236): Lifecycle: onResume
+12-31 15:12:11.722 D/GeckoNetworkManager( 2236): Incoming event start for state OffWithListeners -> OnWithListeners
+12-31 15:12:11.732 D/GeckoNetworkManager( 2236): Incoming event receivedUpdate for state OnWithListeners -> OnWithListeners
+12-31 15:12:11.732 D/GeckoNetworkManager( 2236): New network state: UP, CELLULAR, CELL_4G
+12-31 15:12:12.952 D/AndroidRuntime( 2485): 
+12-31 15:12:12.952 D/AndroidRuntime( 2485): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-31 15:12:12.952 D/AndroidRuntime( 2485): CheckJNI is ON
+12-31 15:12:13.002 D/AndroidRuntime( 2485): Calling main entry com.android.commands.input.Input
+12-31 15:12:13.022 D/AndroidRuntime( 2485): Shutting down VM
+12-31 15:12:13.362 W/GeckoEventDispatcher( 2236): No listener for GeckoView:FlushSessionState
+12-31 15:12:13.722 D/GeckoRuntime( 2236): Lifecycle: onPause
+12-31 15:12:13.722 D/GeckoNetworkManager( 2236): Incoming event stop for state OnWithListeners -> OffWithListeners
+12-31 15:12:13.822 W/GeckoEventDispatcher( 2236): No listener for GeckoView:FlushSessionState

@@ -1,0 +1,60 @@
+> Task :app:dexBuilderTvRelease
+> Task :app:processTvReleaseJavaRes NO-SOURCE
+> Task :app:collectTvReleaseDependencies
+> Task :app:sdkTvReleaseDependencyData
+> Task :app:optimizeTvReleaseResources
+> Task :app:writeTvReleaseAppMetadata
+> Task :app:writeTvReleaseSigningConfigVersions
+> Task :app:preEmuDebugBuild UP-TO-DATE
+> Task :app:mergeEmuDebugNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileEmuDebug
+> Task :app:mergeTvReleaseJavaResource
+> Task :app:mergeDexTvRelease
+> Task :app:checkEmuDebugAarMetadata
+> Task :app:compileTvReleaseArtProfile
+> Task :app:generateEmuDebugResValues
+> Task :app:mapEmuDebugSourceSetPaths
+> Task :app:generateEmuDebugResources
+> Task :app:packageEmuDebugResources
+> Task :app:createEmuDebugCompatibleScreenManifests
+> Task :app:parseEmuDebugLocalResources
+> Task :app:extractDeepLinksEmuDebug
+> Task :app:mergeEmuDebugResources
+> Task :app:processEmuDebugMainManifest
+> Task :app:processEmuDebugManifest
+> Task :app:processEmuDebugManifestForPackage
+> Task :app:mergeEmuDebugShaders
+> Task :app:compileEmuDebugShaders NO-SOURCE
+> Task :app:generateEmuDebugAssets UP-TO-DATE
+> Task :app:mergeEmuDebugAssets
+> Task :app:compressEmuDebugAssets
+> Task :app:checkEmuDebugDuplicateClasses
+> Task :app:mergeEmuDebugStartupProfile
+> Task :app:desugarEmuDebugFileDependencies
+> Task :app:processEmuDebugResources
+> Task :app:packageTvRelease
+> Task :app:createTvReleaseApkListingFileRedirect
+> Task :app:assembleTvRelease
+
+> Task :app:compileEmuDebugJavaWithJavac
+Note: /home/runner/work/youtube1/youtube1/app/src/main/java/mw/edward/youtube1/Main.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:mergeExtDexEmuDebug
+> Task :app:dexBuilderEmuDebug
+> Task :app:processEmuDebugJavaRes NO-SOURCE
+> Task :app:mergeEmuDebugJniLibFolders
+> Task :app:mergeEmuDebugJavaResource
+> Task :app:mergeEmuDebugNativeLibs
+> Task :app:mergeDexEmuDebug
+> Task :app:validateSigningEmuDebug
+> Task :app:writeEmuDebugAppMetadata
+> Task :app:writeEmuDebugSigningConfigVersions
+> Task :app:stripEmuDebugDebugSymbols
+> Task :app:packageEmuDebug
+> Task :app:createEmuDebugApkListingFileRedirect
+> Task :app:assembleEmuDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798729706157.json
+
+BUILD SUCCESSFUL in 1m 13s
+72 actionable tasks: 72 executed
