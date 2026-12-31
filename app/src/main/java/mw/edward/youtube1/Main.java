@@ -125,19 +125,25 @@ public class Main extends Activity {
         }
     }
 
-    void checkUpdate() {
-        images.execute(new Runnable() { public void run() {
-            final org.json.JSONObject j = Updater.check(Main.this); if (j == null) return;
-            h.post(new Runnable() { public void run() { if (dead || updating) return; update = j; bUpdate.setText("Update to version " + j.optString("name")); bUpdate.setVisibility(View.VISIBLE); } });
-        } });
+    void checkUpdate() { if (bridge != null && ready && !updating) bridge.send("check"); }
+    void found(String t) {
+        try {
+            org.json.JSONObject j = new org.json.JSONObject(t); int mine = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+            Log.i("YT1", "update check: have " + mine + ", newest " + j.getInt("code"));
+            if (j.getInt("code") <= mine || updating) return;
+            update = j; bUpdate.setText("Update to version " + j.getString("name")); bUpdate.setVisibility(View.VISIBLE);
+            if (debug) update();
+        } catch (Exception e) { Log.i("YT1", "update check failed " + e); }
     }
     void update() {
-        if (updating || update == null) return;
-        updating = true; bUpdate.setText("Downloading 0%");
+        if (updating || update == null || bridge == null) return;
+        updating = true; bUpdate.setText("Downloading 0%"); bridge.send("fetch " + update.optInt("parts") + " " + update.optInt("code"));
+    }
+    void finishUpdate() {
+        bUpdate.setText("Opening...");
         new Thread() { public void run() {
             String t = "Update to version " + update.optString("name");
-            try { Updater.install(Main.this, update, new Updater.Progress() { public void at(final int q) { h.post(new Runnable() { public void run() { bUpdate.setText("Downloading " + q + "%"); } }); } }); }
-            catch (Throwable e) { Log.i("YT1", "update failed " + e); t = "Update failed. Press to try again"; }
+            try { Updater.install(Main.this, update); } catch (Throwable e) { Log.i("YT1", "update failed " + e); t = "Update failed. Press to try again"; }
             final String x = t; h.post(new Runnable() { public void run() { updating = false; bUpdate.setText(x); } });
         } }.start();
     }
@@ -181,7 +187,8 @@ public class Main extends Activity {
     void startEngine() {
         try {
             InputStream i = getAssets().open("player.html"); byte[] page = new byte[i.available()]; new DataInputStream(i).readFully(page); i.close();
-            bridge = new Bridge(page, new Bridge.Listener() { public void event(final String s) { h.post(new Runnable() { public void run() { if (!dead) onEvent(s); } }); } });
+            bridge = new Bridge(page, new Bridge.Listener() { public void event(final String s) { h.post(new Runnable() { public void run() { if (!dead) onEvent(s); } }); }
+                public void put(int part, byte[] d) throws IOException { Updater.add(Main.this, part, d); } });
             if (runtime == null) {
                 // H264 is the only format this TV's video chip decodes, so keep the engine off WebM.
                 Bundle x = new Bundle();
@@ -218,7 +225,11 @@ public class Main extends Activity {
 
     void onEvent(String s) {
         Log.i("YT1", s);
-        if (s.startsWith("page")) { ready = true; bridge.send("size " + SIZES[size]); if (inPlayer) bridge.send("load " + data[row].get(index).id); return; }
+        if (s.startsWith("newest ")) { found(s.substring(7)); return; }
+        if (s.startsWith("dl ")) { bUpdate.setText("Downloading " + s.substring(3) + "%"); return; }
+        if (s.equals("dldone")) { finishUpdate(); return; }
+        if (s.startsWith("dlfail")) { updating = false; bUpdate.setText("Update failed. Press to try again"); return; }
+        if (s.startsWith("page")) { ready = true; if (updating) { updating = false; bUpdate.setText("Update failed. Press to try again"); } checkUpdate(); bridge.send("size " + SIZES[size]); if (inPlayer) bridge.send("load " + data[row].get(index).id); return; }
         if (!inPlayer) { if (s.equals("state 1")) bridge.send("stop"); return; }
         if (s.equals("state 1") || s.equals("state 3")) { h.removeCallbacks(slow); msg.setVisibility(View.GONE); if (s.equals("state 1")) { fails = 0; if (rate != 0) bridge.send("rate " + RATES[rate]); } }
         else if (s.equals("state 0")) next();

@@ -8,35 +8,23 @@ import java.io.*;
 import java.security.*;
 import org.json.JSONObject;
 
-/** Finds new versions in the app's own GitHub repo. Android only accepts one signed with the same key. */
+/**
+ * Installs new versions from the app's own GitHub repo. The video engine downloads them, because Android 4.4 itself
+ * is too old to connect to GitHub. Android only accepts an update signed with the same key as this app.
+ */
 class Updater {
-    interface Progress { void at(int percent); }
-    static final String BASE = "/edward25m/youtube1/release/";
+    static File file(Activity a) { return new File(a.getFilesDir(), "update.apk"); }
 
-    /** Returns the newer version's details, or null. */
-    static JSONObject check(Activity a) {
-        try {
-            final ByteArrayOutputStream o = new ByteArrayOutputStream();
-            Net.github(a, BASE + "update.json?t=" + System.currentTimeMillis() / 60000, new Net.Body() { public void read(InputStream i, long n) throws IOException { copy(i, o, null, 0, null); } });
-            JSONObject j = new JSONObject(o.toString("UTF-8")); int mine = a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionCode;
-            Log.i("YT1", "update check: have " + mine + ", newest " + j.getInt("code"));
-            return j.getInt("code") > mine ? j : null;
-        } catch (Throwable e) { Log.i("YT1", "update check failed " + e); return null; }
+    static void add(Activity a, int part, byte[] b) throws IOException {
+        FileOutputStream o = new FileOutputStream(file(a), part > 0); try { o.write(b); } finally { o.close(); }
     }
 
-    static void copy(InputStream i, OutputStream o, MessageDigest d, long size, Progress p) throws IOException {
-        byte[] b = new byte[32768]; int n, last = -1; long t = 0;
-        while ((n = i.read(b)) > 0) { o.write(b, 0, n); if (d != null) d.update(b, 0, n); t += n; if (p != null) { int q = (int) (t * 100 / size); if (q != last) p.at(last = q); } }
-        i.close();
-    }
-
-    /** Downloads the update, checks it is complete, then opens Android's own install screen. */
-    static void install(final Activity a, JSONObject j, Progress p) throws Exception {
-        final File f = new File(a.getFilesDir(), "update.apk");
-        final MessageDigest d = MessageDigest.getInstance("SHA-256"); final long size = j.getLong("size"); final Progress pr = p;
-        Net.github(a, BASE + "YouTube1.apk?v=" + j.getInt("code"), new Net.Body() { public void read(InputStream i, long n) throws IOException {
-            FileOutputStream o = new FileOutputStream(f); try { d.reset(); copy(i, o, d, size, pr); } finally { o.close(); } } });
-        StringBuilder s = new StringBuilder(); for (byte b : d.digest()) s.append(String.format("%02x", b));
+    /** Checks the download is complete, then opens Android's own install screen. */
+    static void install(final Activity a, JSONObject j) throws Exception {
+        final File f = file(a); MessageDigest d = MessageDigest.getInstance("SHA-256");
+        FileInputStream i = new FileInputStream(f); byte[] b = new byte[65536]; int n;
+        while ((n = i.read(b)) > 0) d.update(b, 0, n);
+        i.close(); StringBuilder s = new StringBuilder(); for (byte x : d.digest()) s.append(String.format("%02x", x));
         if (!s.toString().equals(j.getString("sha256"))) { f.delete(); throw new IOException("incomplete download"); }
         f.setReadable(true, false); a.getFilesDir().setExecutable(true, false);
         Log.i("YT1", "update downloaded");

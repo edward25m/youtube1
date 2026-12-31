@@ -22,12 +22,20 @@ setTimeout(function(){var f=document.querySelector('iframe');ev('frame '+(f?f.sr
 function run(c){ev('got '+c);var a=c.split(' ');
  if(a[0]=='load'){if(ready)P.loadVideoById(a[1]);else{want=a[1];if(apiok&&!P)make()}return}
  if(a[0]=='size'){W=+a[1];fit();return}
+ if(a[0]=='check'){get('update.json?t='+Math.floor(Date.now()/60000),'text',function(t){ev('newest '+t.replace(/\s+/g,' '))},function(e){ev('nocheck '+e)});return}
+ if(a[0]=='fetch'){part(0,+a[1],a[2],0);return}
  if(!ready)return;
  if(a[0]=='toggle'){P.getPlayerState()==1?P.pauseVideo():P.playVideo()}
  else if(a[0]=='pause')P.pauseVideo();
  else if(a[0]=='stop'){want=null;P.stopVideo()}
  else if(a[0]=='seek')P.seekTo(Math.max(0,P.getCurrentTime()+ +a[1]),true);
  else if(a[0]=='rate')P.setPlaybackRate(+a[1])}
+// New versions come in pieces from the app's own GitHub repo.
+var REL='https://raw.githubusercontent.com/edward25m/youtube1/release/';
+function get(f,type,ok,bad){var x=new XMLHttpRequest();x.open('GET',REL+f);x.responseType=type;x.timeout=180000;x.onload=function(){x.status==200?ok(x.response):bad(x.status)};x.onerror=function(){bad('network')};x.ontimeout=function(){bad('timeout')};x.send()}
+function part(i,n,v,tries){if(i==n){ev('dldone');return}
+ function bad(e){if(tries<3)setTimeout(function(){part(i,n,v,tries+1)},3000);else ev('dlfail '+e)}
+ get('p'+(i<10?'0':'')+i+'?v='+v,'arraybuffer',function(b){var x=new XMLHttpRequest();x.open('POST','/put?'+i);x.onload=function(){if(x.status!=200)return bad('save');ev('dl '+Math.round((i+1)*100/n));part(i+1,n,v,0)};x.onerror=function(){bad('save')};x.send(b)},bad)}
 var seen=0;
 // Every command is numbered, so none is lost if a request drops.
 function poll(){var x=new XMLHttpRequest();x.open('GET','/cmd?'+seen);x.onload=function(){var t=x.responseText;if(x.status==200&&t){var i=t.indexOf(' ');seen=+t.slice(0,i);try{run(t.slice(i+1))}catch(e){ev('jserror '+e)}}poll()};x.onerror=function(){setTimeout(poll,1000)};x.send()}
