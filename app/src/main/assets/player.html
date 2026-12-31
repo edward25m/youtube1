@@ -10,6 +10,7 @@ window.onerror=function(m,u,l){ev('jserror '+m+' '+l)};
 function fit(){var h=Math.round(W*9/16),k=Math.min(innerWidth/W,innerHeight/h),w=document.getElementById('w');
  w.style.width=W+'px';w.style.height=h+'px';w.style.left=Math.round((innerWidth-W*k)/2)+'px';w.style.top=Math.round((innerHeight-h*k)/2)+'px';
  w.style.transform='scale('+k+')';if(ready)P.setSize(W,h)}
+addEventListener('message',function(e){if(e.data&&e.data.yt1)ev('video '+e.data.yt1)});
 window.onresize=fit;fit();
 function onYouTubeIframeAPIReady(){ev('api');apiok=true;if(want)make()}
 // The player only starts properly when it is created with a video.

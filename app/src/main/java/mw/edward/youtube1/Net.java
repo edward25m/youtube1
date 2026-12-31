@@ -21,15 +21,35 @@ class Net {
         } finally { c.disconnect(); }
     }
 
-    /** For GitHub, whose certificates come from an authority that Android 4.4 is too old to know. */
-    static HttpURLConnection github(android.content.Context x, String u) throws Exception {
+    interface Body { void read(InputStream in, long size) throws IOException; }
+
+    /** For GitHub: its certificates come from an authority Android 4.4 is too old to know, so that one is included in the app. */
+    static void github(android.content.Context x, String path, Body body) throws Exception {
+        String host = "raw.githubusercontent.com";
         InputStream i = x.getAssets().open("isrg_x1.pem"); Certificate root = CertificateFactory.getInstance("X.509").generateCertificate(i); i.close();
         KeyStore k = KeyStore.getInstance(KeyStore.getDefaultType()); k.load(null, null); k.setCertificateEntry("isrg", root);
         TrustManagerFactory t = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()); t.init(k);
-        SSLContext s = SSLContext.getInstance("TLSv1.2"); s.init(null, t.getTrustManagers(), null);
-        HttpsURLConnection c = (HttpsURLConnection) new URL(u).openConnection(); c.setSSLSocketFactory(new F(s.getSocketFactory()));
-        c.setConnectTimeout(20000); c.setReadTimeout(30000); c.setUseCaches(false); return c;
+        SSLContext c = SSLContext.getInstance("TLSv1.2"); c.init(null, t.getTrustManagers(), null);
+        Exception last = new IOException("no address");
+        for (InetAddress ip : InetAddress.getAllByName(host)) {
+            if (!(ip instanceof Inet4Address)) continue;
+            Socket raw = new Socket();
+            try {
+                raw.connect(new InetSocketAddress(ip, 443), 15000); raw.setSoTimeout(30000);
+                SSLSocket s = (SSLSocket) c.getSocketFactory().createSocket(raw, host, 443, true); s.setEnabledProtocols(new String[]{"TLSv1.2"});
+                try { s.getClass().getMethod("setHostname", String.class).invoke(s, host); } catch (Exception e) { }
+                s.startHandshake();
+                if (!HttpsURLConnection.getDefaultHostnameVerifier().verify(host, s.getSession())) throw new SSLException("wrong certificate for " + host);
+                s.getOutputStream().write(("GET " + path + " HTTP/1.1\r\nHost: " + host + "\r\nUser-Agent: YouTube1\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n").getBytes("UTF-8"));
+                InputStream in = new BufferedInputStream(s.getInputStream(), 65536);
+                String line = line(in); if (!line.contains(" 200")) throw new IOException(line);
+                long size = -1; while ((line = line(in)).length() > 0) if (line.toLowerCase(java.util.Locale.US).startsWith("content-length:")) size = Long.parseLong(line.substring(15).trim());
+                body.read(in, size); return;
+            } catch (Exception e) { last = e; } finally { try { raw.close(); } catch (IOException e) { } }
+        }
+        throw last;
     }
+    static String line(InputStream i) throws IOException { StringBuilder b = new StringBuilder(); int c; while ((c = i.read()) >= 0 && c != '\n') if (c != '\r') b.append((char) c); return b.toString(); }
 
     static final SSLSocketFactory TLS = make();
     static SSLSocketFactory make() {

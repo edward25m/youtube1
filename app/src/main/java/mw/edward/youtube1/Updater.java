@@ -5,26 +5,22 @@ import android.content.Intent;
 import android.net.Uri;
 import android.util.Log;
 import java.io.*;
-import java.net.HttpURLConnection;
 import java.security.*;
 import org.json.JSONObject;
 
 /** Finds new versions in the app's own GitHub repo. Android only accepts one signed with the same key. */
 class Updater {
     interface Progress { void at(int percent); }
-    static final String BASE = "https://raw.githubusercontent.com/edward25m/youtube1/release/";
+    static final String BASE = "/edward25m/youtube1/release/";
 
     /** Returns the newer version's details, or null. */
     static JSONObject check(Activity a) {
         try {
-            HttpURLConnection c = Net.github(a, BASE + "update.json?t=" + System.currentTimeMillis() / 60000);
-            try {
-                if (c.getResponseCode() != 200) { Log.i("YT1", "update check HTTP " + c.getResponseCode()); return null; }
-                ByteArrayOutputStream o = new ByteArrayOutputStream(); copy(c.getInputStream(), o, null, 0, null);
-                JSONObject j = new JSONObject(o.toString("UTF-8")); int mine = a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionCode;
-                Log.i("YT1", "update check: have " + mine + ", newest " + j.getInt("code"));
-                return j.getInt("code") > mine ? j : null;
-            } finally { c.disconnect(); }
+            final ByteArrayOutputStream o = new ByteArrayOutputStream();
+            Net.github(a, BASE + "update.json?t=" + System.currentTimeMillis() / 60000, new Net.Body() { public void read(InputStream i, long n) throws IOException { copy(i, o, null, 0, null); } });
+            JSONObject j = new JSONObject(o.toString("UTF-8")); int mine = a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionCode;
+            Log.i("YT1", "update check: have " + mine + ", newest " + j.getInt("code"));
+            return j.getInt("code") > mine ? j : null;
         } catch (Throwable e) { Log.i("YT1", "update check failed " + e); return null; }
     }
 
@@ -37,12 +33,9 @@ class Updater {
     /** Downloads the update, checks it is complete, then opens Android's own install screen. */
     static void install(final Activity a, JSONObject j, Progress p) throws Exception {
         final File f = new File(a.getFilesDir(), "update.apk");
-        MessageDigest d = MessageDigest.getInstance("SHA-256");
-        HttpURLConnection c = Net.github(a, BASE + "YouTube1.apk?v=" + j.getInt("code"));
-        try {
-            if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode());
-            FileOutputStream o = new FileOutputStream(f); try { copy(c.getInputStream(), o, d, j.getLong("size"), p); } finally { o.close(); }
-        } finally { c.disconnect(); }
+        final MessageDigest d = MessageDigest.getInstance("SHA-256"); final long size = j.getLong("size"); final Progress pr = p;
+        Net.github(a, BASE + "YouTube1.apk?v=" + j.getInt("code"), new Net.Body() { public void read(InputStream i, long n) throws IOException {
+            FileOutputStream o = new FileOutputStream(f); try { d.reset(); copy(i, o, d, size, pr); } finally { o.close(); } } });
         StringBuilder s = new StringBuilder(); for (byte b : d.digest()) s.append(String.format("%02x", b));
         if (!s.toString().equals(j.getString("sha256"))) { f.delete(); throw new IOException("incomplete download"); }
         f.setReadable(true, false); a.getFilesDir().setExecutable(true, false);
