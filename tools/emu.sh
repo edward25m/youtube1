@@ -7,4 +7,4 @@ adb shell input keyevent 20; sleep 1; adb shell input keyevent 23
 for n in 1 2; do sleep 25; adb shell screencap -p /data/local/tmp/a.png; adb pull /data/local/tmp/a.png out/play$n.png; done
 adb shell input keyevent 23; sleep 3; adb shell screencap -p /data/local/tmp/a.png; adb pull /data/local/tmp/a.png out/bar.png
 adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 3; adb shell screencap -p /data/local/tmp/a.png; adb pull /data/local/tmp/a.png out/back.png
-adb logcat -d > out/full.txt; grep -E "YT1|AndroidRuntime|Gecko|FATAL|DEBUG|Console|JavaScript" out/full.txt | tail -300 > out/log.txt; tail -c 3000000 out/full.txt | gzip > out/full.gz; rm out/full.txt
+adb logcat -v time -d > out/full.txt; grep -E "YT1|AndroidRuntime|Gecko|FATAL|DEBUG|Console|JavaScript" out/full.txt | tail -300 > out/log.txt; tail -c 3000000 out/full.txt | gzip > out/full.gz; rm out/full.txt
