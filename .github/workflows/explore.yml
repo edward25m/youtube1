@@ -31,9 +31,6 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq xvfb libgtk-3-0t64 libdbus-glib-1-2 libxt6t64
           (cd tools && python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 1
           xvfb-run -s "-screen 0 1280x800x24" timeout 200 python3 tools/player.py > out/player.txt 2>&1
-      - name: feeds
-        continue-on-error: true
-        run: timeout 400 python3 tools/feeds.py > out/feeds.txt 2>&1
       - name: save results
         if: always()
         run: |

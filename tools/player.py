@@ -2,7 +2,7 @@ import time
 from selenium import webdriver
 from selenium.webdriver.firefox.options import Options
 o=Options(); o.binary_location='./firefox/firefox'; o.set_preference('media.autoplay.default',0); o.set_preference('app.update.enabled',False)
-d=webdriver.Firefox(options=o,executable_path='./geckodriver',service_log_path='gd.log'); d.set_window_size(1280,800)
+d=webdriver.Firefox(options=o,executable_path='./geckodriver',service_log_path='gd.log')
 print(d.capabilities['browserVersion'])
 d.get('http://127.0.0.1:8765/p.html')
 for i in range(6):
