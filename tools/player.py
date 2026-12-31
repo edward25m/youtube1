@@ -8,12 +8,16 @@ try:
     d.get('http://127.0.0.1:8765/p.html'); time.sleep(12); print(d.execute_script("return JSON.stringify(L)"))
     d.switch_to.frame(d.find_element_by_tag_name('iframe'))
     print('errors',d.execute_script("return JSON.stringify(window.unhandledErrorMessages||(window.wrappedJSObject||{}).unhandledErrorMessages||null)"))
-    h=d.execute_async_script("var cb=arguments[0];fetch(location.href,{credentials:'include'}).then(function(r){return r.text()}).then(cb)")
-    i=h.index('window.yterr='); print(h[i:i+1100])
-    # replay the page's own order in a fresh frame, recording every error
-    r=d.execute_async_script('''var cb=arguments[1],h=arguments[0];
-      h=h.replace(/<script/,'<script>window.__E=[];addEventListener("error",function(e){__E.push((e.message||"load fail "+(e.target.src||e.target.href))+" @"+String(e.filename).slice(-50)+":"+e.lineno+":"+e.colno+" "+(e.error&&e.error.stack||"").slice(0,900))},true);addEventListener("unhandledrejection",function(e){__E.push("REJ "+e.reason)})<\\/script><script').replace(/writeEmbed\\(\\);/,'__E.push("at call: "+typeof writeEmbed);writeEmbed();');
-      var f=document.createElement('iframe');f.style.cssText='width:900px;height:500px;position:fixed;left:0;top:0';document.body.appendChild(f);var w=f.contentWindow;w.document.open();w.document.write(h);w.document.close();setTimeout(function(){cb(w.wrappedJSObject?JSON.stringify(w.wrappedJSObject.__E):JSON.stringify(w.__E))},9000)''',h)
-    print('REPLAY',r)
+    print('before',d.execute_script("return [typeof window.writeEmbed,document.readyState,typeof window.ytAtR,typeof window.yt,window.yt&&Object.keys(window.yt).join()]"))
+    print('call',d.execute_script("try{window.writeEmbed();return 'called'}catch(e){return String(e)+' '+e.stack}")); time.sleep(12)
+    print('html',d.execute_script("return document.body.innerText.slice(0,300)"))
+    print('video',d.execute_script("var v=document.querySelector('video');return v?[v.currentTime,v.videoWidth,v.videoHeight,v.error&&v.error.code]:null"))
+    d.switch_to.default_content(); print(d.execute_script("return JSON.stringify(L)")); d.save_screenshot('out/pc.png')
+    # where writeEmbed is set
+    import urllib.request as u
+    d.switch_to.frame(d.find_element_by_tag_name('iframe'))
+    for x in d.execute_script("return [].map.call(document.scripts,function(s){return s.src}).filter(Boolean)"):
+        t=u.urlopen(x).read().decode('utf8','replace')
+        for m in re.finditer('writeEmbed',t): print(x[-45:],m.start(),t[max(0,m.start()-1200):m.start()+300]); print('=====')
 finally:
     print('\n'.join(x for x in open('gd.log').read().split('\n') if 'error' in x.lower())[-5000:])
