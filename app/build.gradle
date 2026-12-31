@@ -20,6 +20,7 @@ android {
     packaging { jniLibs { useLegacyPackaging true; keepDebugSymbols += '**/*.so' } }
     lint { checkReleaseBuilds false; abortOnError false }
 }
+configurations.all { exclude group: 'org.yaml' }
 dependencies {
     tvImplementation "org.mozilla.geckoview:geckoview-armeabi-v7a:$gecko"
     emuImplementation "org.mozilla.geckoview:geckoview-x86:$gecko"

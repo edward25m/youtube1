@@ -164,9 +164,9 @@ public class Main extends Activity {
             bridge = new Bridge(page, new Bridge.Listener() { public void event(final String s) { h.post(new Runnable() { public void run() { if (!dead) onEvent(s); } }); } });
             if (runtime == null) {
                 // H264 is the only format this TV's video chip decodes, so keep the engine off WebM.
-                File f = new File(getFilesDir(), "engine.yaml"); FileOutputStream o = new FileOutputStream(f);
-                o.write("prefs:\n  media.mediasource.webm.enabled: false\n  media.cache_size: 32768\n  browser.cache.disk.enable: false\n".getBytes("UTF-8")); o.close();
-                runtime = GeckoRuntime.create(getApplicationContext(), new GeckoRuntimeSettings.Builder().configFilePath(f.getAbsolutePath())
+                Bundle x = new Bundle();
+                x.putString("env0", "MOZ_DEFAULT_PREFS=pref(\"media.mediasource.webm.enabled\", false);\npref(\"browser.cache.disk.enable\", false);\n");
+                runtime = GeckoRuntime.create(getApplicationContext(), new GeckoRuntimeSettings.Builder().extras(x)
                     .displayDensityOverride(1f).displayDpiOverride(160).autoplayDefault(GeckoRuntimeSettings.AUTOPLAY_DEFAULT_ALLOWED).consoleOutput(false).build());
             }
             gv = new GeckoView(this); gv.setFocusable(false); gv.setFocusableInTouchMode(false); gv.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS); gv.coverUntilFirstPaint(Color.BLACK);

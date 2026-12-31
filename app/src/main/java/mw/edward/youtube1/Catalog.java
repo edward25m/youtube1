@@ -32,7 +32,7 @@ class Catalog {
             if (e == XmlPullParser.START_TAG) {
                 if (t.equals("entry")) { v = new Video(); shorts = false; }
                 else if (v == null && t.equals("title")) name = x.nextText();
-                else if (v != null && t.equals("yt:videoId")) v.id = x.nextText();
+                else if (v != null && t.equals("videoId")) v.id = x.nextText();
                 else if (v != null && t.equals("title")) v.title = x.nextText();
                 else if (v != null && t.equals("link")) { String h = x.getAttributeValue(null, "href"); shorts |= h != null && h.contains("/shorts/"); }
             } else if (e == XmlPullParser.END_TAG && t.equals("entry") && v != null) {
