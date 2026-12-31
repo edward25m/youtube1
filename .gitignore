@@ -4,3 +4,4 @@ out/
 *.apk
 *.jks
 local.properties
+__pycache__/

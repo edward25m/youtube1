@@ -7,14 +7,13 @@ d=webdriver.Firefox(options=o,executable_path='./geckodriver',service_log_path='
 try:
     d.get('http://127.0.0.1:8765/p.html'); time.sleep(12); print(d.execute_script("return JSON.stringify(L)"))
     d.switch_to.frame(d.find_element_by_tag_name('iframe'))
-    h=d.execute_async_script("var cb=arguments[0];fetch(location.href,{credentials:'include'}).then(function(r){var a='';r.headers.forEach(function(v,k){a+=k+': '+v+'\\n'});return r.text().then(function(t){cb(a+'\\n\\n'+t)})},function(e){cb('ERR '+e)})")
-    print('UA',d.execute_script("return navigator.userAgent")); print(h[:h.find('\n\n')][:3000])
-    for m in re.finditer(r'<script[^>]*>',h): print(m.start(),m.group(0)[:400], '>>', h[m.end():m.end()+160].replace('\n',' '))
-    for w in ('writeEmbed','player_embed_tcl','EXPERIMENT_FLAGS'): print(w,[h[max(0,m.start()-120):m.start()+160] for m in re.finditer(w,h)][:4])
-    # load each script again as a real tag, and catch what it throws
-    r=d.execute_async_script("""var cb=arguments[0],out=[],l=[].map.call(document.scripts,function(s){return s.src}).filter(Boolean),n=[].map.call(document.scripts,function(s){return s.nonce}).filter(Boolean)[0];
-      window.addEventListener('error',function(e){out.push('ERROR '+e.message+' @'+(e.filename||'').slice(-60)+':'+e.lineno+':'+e.colno+' '+(e.error&&e.error.stack||'').slice(0,700))},true);
-      (function go(i){if(i==l.length){setTimeout(function(){cb(out)},1500);return}var s=document.createElement('script');if(n)s.nonce=n;s.src=l[i];s.onload=function(){out.push('loaded '+i+' writeEmbed='+typeof window.wrappedJSObject);go(i+1)};s.onerror=function(){out.push('blocked '+i);go(i+1)};document.head.appendChild(s)})(0)""")
-    print('\n'.join(r)); time.sleep(3); print(d.execute_script("return [typeof window.writeEmbed,typeof (window.wrappedJSObject||{}).writeEmbed,document.body.innerHTML.length]"))
+    print('errors',d.execute_script("return JSON.stringify(window.unhandledErrorMessages||(window.wrappedJSObject||{}).unhandledErrorMessages||null)"))
+    h=d.execute_async_script("var cb=arguments[0];fetch(location.href,{credentials:'include'}).then(function(r){return r.text()}).then(cb)")
+    i=h.index('window.yterr='); print(h[i:i+1100])
+    # replay the page's own order in a fresh frame, recording every error
+    r=d.execute_async_script('''var cb=arguments[1],h=arguments[0];
+      h=h.replace(/<script/,'<script>window.__E=[];addEventListener("error",function(e){__E.push((e.message||"load fail "+(e.target.src||e.target.href))+" @"+String(e.filename).slice(-50)+":"+e.lineno+":"+e.colno+" "+(e.error&&e.error.stack||"").slice(0,900))},true);addEventListener("unhandledrejection",function(e){__E.push("REJ "+e.reason)})<\\/script><script').replace(/writeEmbed\\(\\);/,'__E.push("at call: "+typeof writeEmbed);writeEmbed();');
+      var f=document.createElement('iframe');f.style.cssText='width:900px;height:500px;position:fixed;left:0;top:0';document.body.appendChild(f);var w=f.contentWindow;w.document.open();w.document.write(h);w.document.close();setTimeout(function(){cb(w.wrappedJSObject?JSON.stringify(w.wrappedJSObject.__E):JSON.stringify(w.__E))},9000)''',h)
+    print('REPLAY',r)
 finally:
     print('\n'.join(x for x in open('gd.log').read().split('\n') if 'error' in x.lower())[-5000:])
