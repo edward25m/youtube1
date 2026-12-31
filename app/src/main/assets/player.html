@@ -18,7 +18,7 @@ function make(){var id=want;want=null;P=new YT.Player('p',{videoId:id,width:W,he
  events:{onReady:function(){ready=true;fit();ev('ready');if(want){P.loadVideoById(want);want=null}else P.playVideo()},
  onStateChange:function(e){ev('state '+e.data)},onError:function(e){ev('error '+e.data)}}})}
 setTimeout(function(){var f=document.querySelector('iframe');ev('frame '+(f?f.src.slice(0,160):'none')+' YT '+typeof YT)},40000);
-function run(c){var a=c.split(' ');
+function run(c){ev('got '+c);var a=c.split(' ');
  if(a[0]=='load'){if(ready)P.loadVideoById(a[1]);else{want=a[1];if(apiok&&!P)make()}return}
  if(a[0]=='size'){W=+a[1];fit();return}
  if(!ready)return;
@@ -27,7 +27,9 @@ function run(c){var a=c.split(' ');
  else if(a[0]=='stop'){want=null;P.stopVideo()}
  else if(a[0]=='seek')P.seekTo(Math.max(0,P.getCurrentTime()+ +a[1]),true);
  else if(a[0]=='rate')P.setPlaybackRate(+a[1])}
-function poll(){var x=new XMLHttpRequest();x.open('GET','/cmd');x.onload=function(){if(x.status==200&&x.responseText){try{run(x.responseText)}catch(e){ev('jserror '+e)}}poll()};x.onerror=function(){setTimeout(poll,1000)};x.send()}
+var seen=0;
+// Every command is numbered, so none is lost if a request drops.
+function poll(){var x=new XMLHttpRequest();x.open('GET','/cmd?'+seen);x.onload=function(){var t=x.responseText;if(x.status==200&&t){var i=t.indexOf(' ');seen=+t.slice(0,i);try{run(t.slice(i+1))}catch(e){ev('jserror '+e)}}poll()};x.onerror=function(){setTimeout(poll,1000)};x.send()}
 poll();
 setInterval(function(){if(ready&&P.getPlayerState&&P.getPlayerState()>0)ev('pos '+Math.round(P.getCurrentTime()*10)/10+' '+Math.round(P.getDuration())+' '+P.getPlaybackQuality()+' loaded '+Math.round(P.getVideoLoadedFraction()*100)+'%')},5000);
 function api(){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){ev('noapi');setTimeout(api,5000)};document.body.appendChild(s)}
